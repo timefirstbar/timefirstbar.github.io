@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time First Bar</title>
+<meta name="claude:search" content="Landing page for Time First Bar, a craft beer bar in a shipping-container at Sanjos Igay, San Jose del Monte, Bulacan. Shows the beers on tap with prices, pulutan menu, the Spin and Win promo, photos of the bar, opening hours and directions. Navy and gold bar website with a full-width night photo hero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060c28;--bg2:#0f1a46;--ink:#f6f0e2;--mute:#b9bfd4;--gold:#e4b44c;--line:#24305e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(34px,6vw,52px);color:var(--gold)}
+a{color:var(--gold)}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--gold);color:#060c28;font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(6,12,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+nav .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800}
+nav .brand img{width:40px;height:40px;border-radius:50%}
+nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:700px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="">Time First Bar</a>
+  <div class="links"><a href="#beers">Beers</a><a href="#pulutan">Pulutan</a><a href="#promo">Spin &amp; Win</a><a href="#ambiance">Ambiance</a><a href="#visit">Visit</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;padding:0;background:#060c28 url(exterior.jpg) 30% 50%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,40,.15) 0%,rgba(6,12,40,.55) 45%,rgba(6,12,40,.97) 100%)}
+.hero .wrap{position:relative;padding-bottom:64px;padding-top:160px;width:100%}
+.hero h1{font-size:clamp(52px,10vw,112px);color:var(--ink)}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(17px,2.2vw,21px);max-width:620px;margin:16px 0 28px;color:#e8e3d6}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .open{display:inline-block;margin-bottom:18px;padding:6px 14px;border-radius:999px;background:rgba(228,180,76,.16);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:14px}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div class="open" id="status">Open Wed–Mon · 4 PM – 12 MN</div>
+  <h1>Make time.<br><span>Make memories.</span></h1>
+  <p>Local craft beer, good pulutan and better conversations in our little container bar at Sanjos Igay, San Jose del Monte.</p>
+  <div class="row"><a class="btn" href="#visit">Find us tonight</a><a class="btn ghost" href="#beers">See the beers</a></div>
+</div></header>
+
+<style>
+.beers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:36px}
+.beer{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.beer img{aspect-ratio:1;width:100%;object-fit:cover}
+.beer div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.beer h3{font-size:28px}
+.beer .style{color:var(--mute);font-weight:600;font-size:15px}
+.beer .price{margin-top:auto;padding-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.beer .price span{font-size:13px;color:var(--mute);font-weight:600;display:block}
+.lead{max-width:640px;color:var(--mute);margin:12px 0 0}
+</style>
+<section id="beers"><div class="wrap">
+  <h2>Craft beers on tap</h2>
+  <p class="lead">Brewed by Elias Wicked Ales &amp; Spirits. Pick your size: 330 ml, 450 ml or a 850 ml pitcher for sharing.</p>
+  <div class="beers" id="beerList"></div>
+</div></section>
+
+<style>
+#pulutan{background:var(--bg2)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 48px;margin-top:32px}
+.item{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:17px}
+.item i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.item b{color:var(--gold)}
+</style>
+<section id="pulutan"><div class="wrap">
+  <h2>Pulutan &amp; more</h2>
+  <p class="lead">Made for sharing between rounds.</p>
+  <div class="menu" id="foodList"></div>
+</div></section>
+
+<style>
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.promo img{width:min(100%,440px);margin:0 auto;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.prizes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.prizes span{padding:10px 18px;border-radius:999px;background:var(--gold);color:#060c28;font-weight:800}
+@media(max-width:760px){.promo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="promo"><div class="wrap promo">
+  <img src="wheel.jpg" alt="Time First Bar Spin and Win prize wheel">
+  <div>
+    <h2>Spin &amp; Win</h2>
+    <p class="lead">Try your luck on our prize wheel at the bar. Good drinks, greater chances.</p>
+    <div class="prizes"><span>Free beer</span><span>10% off</span><span>30% off</span></div>
+    <p class="lead">Ask our crew about the Spin &amp; Win when you order. Promos may change, so follow our Facebook page for tonight's deals.</p>
+  </div>
+</div></section>
+
+<style>
+#ambiance{background:var(--bg2)}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:32px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#000}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:999px;background:rgba(6,12,40,.85);border:1px solid var(--gold);font-weight:700;font-size:14px}
+.g1{grid-column:span 4;aspect-ratio:16/9}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 2;aspect-ratio:4/3}.g4{grid-column:span 2;aspect-ratio:4/3}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.g1{grid-column:span 2}.g2{grid-column:span 1;grid-row:span 2}.g3,.g4{grid-column:span 1;aspect-ratio:3/4}}
+</style>
+<section id="ambiance"><div class="wrap">
+  <h2>Experience the ambiance</h2>
+  <p class="lead">Warm lights, music on the walls and open-air tables under the roof. Come for one beer, stay for the conversation.</p>
+  <div class="gal">
+    <figure class="g1"><img src="outdoor.jpg" alt="Outdoor tables in front of the Time First Bar container at night" loading="lazy"><figcaption>Chill outside</figcaption></figure>
+    <figure class="g2"><img src="bar.jpg" alt="Bar counter with pendant lights and the Spin and Win wheel" loading="lazy"><figcaption>Warm bar lights</figcaption></figure>
+    <figure class="g3"><img src="logowall.jpg" alt="Gold Time First Bar logo on the inside wall" loading="lazy" style="object-position:75% 50%"><figcaption>Cozy inside</figcaption></figure>
+    <figure class="g4"><img src="exterior.jpg" alt="Time First Bar container with its craft beer banner" loading="lazy" style="object-position:25% 50%"><figcaption>Container bar vibes</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h3{font-size:30px;margin-bottom:14px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.hours li.today{color:var(--gold);font-weight:800}
+.hours li.closed span:last-child{color:var(--mute)}
+.addr{font-size:19px;font-weight:700;margin:0 0 6px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:800px){.visit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="visit"><div class="wrap">
+  <h2>Visit us</h2>
+  <div class="visit" style="margin-top:32px">
+    <div class="card">
+      <h3>Find the bar</h3>
+      <p class="addr">Sanjos Igay, San Jose del Monte, Bulacan</p>
+      <p class="lead" style="margin:0">Look for the dark container with the Time First Bar banner beside the Sanjos information center.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sanjos+Igay+San+Jose+del+Monte+Bulacan">Open in Google Maps</a>
+        <a class="btn ghost" href="https://m.me/timefirstbarcraftbeer">Message us</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Opening hours</h3>
+      <ul class="hours" id="hours"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer img{width:64px;height:64px;border-radius:50%}
+footer p{margin:0;color:var(--mute);font-size:14px}
+footer .fb{margin-left:auto}
+</style>
+<footer><div class="wrap">
+  <img src="logo.jpg" alt="Time First Bar logo">
+  <div><strong>Time First Bar</strong><p>Craft beer · Sanjos Igay, San Jose del Monte</p><p>Please drink responsibly. For guests 18 and over.</p></div>
+  <a class="btn fb" href="https://www.facebook.com/timefirstbarcraftbeer">Follow us on Facebook</a>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const beers=[
+ {n:'Lost in Japan',s:'Wheat beer · 5% ABV',img:'lost-in-japan',p:[160,185,380]},
+ {n:'Palay Pils',s:'Rice lager · 4.5% ABV',img:'palay-pils',p:[160,185,380]},
+ {n:"Viking's Honey Mead",s:'Dalandan honey mead · 7% ABV',img:'vikings-mead',p:[180,205,400]},
+ {n:'Swabe',s:'Raspberry hard cider · 7% ABV',img:'swabe-cider',p:[180,205,400]}
+];
+const sizes=['330 ml','450 ml','850 ml'];
+document.getElementById('beerList').innerHTML=beers.map(b=>`<article class="beer"><img src="${b.img}.jpg" alt="${esc(b.n)} label" loading="lazy"><div><h3>${esc(b.n)}</h3><span class="style">${esc(b.s)}</span><div class="price">${b.p.map((v,i)=>`<div><span>${sizes[i]}</span>₱${v}</div>`).join('')}</div></div></article>`).join('');
+const food=[['Popcorn',50],['Peanuts',70],['Quesa-Chicka',200],['Fish & Chips',200],['Dinak-dakanlicious',180],['Porky-Tofu Duo',180],['Fresh juices',180]];
+document.getElementById('foodList').innerHTML=food.map(([n,p])=>`<div class="item"><span>${esc(n)}</span><i></i><b>₱${p}</b></div>`).join('');
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const order=[1,2,3,4,5,6,0];
+const now=new Date(),t=now.getDay();
+document.getElementById('hours').innerHTML=order.map(d=>`<li class="${d===t?'today':''} ${d===2?'closed':''}"><span>${days[d]}${d===t?' · today':''}</span><span>${d===2?'Closed':'4 PM – 12 MN'}</span></li>`).join('');
+const h=now.getHours(),st=document.getElementById('status');
+if(t===2)st.textContent='Closed today (Tuesday) · Open tomorrow 4 PM';
+else if(h>=16)st.textContent='Open now · until 12 midnight';
+else st.textContent='Opens today at 4 PM · until 12 midnight';
+}
+</script>
+</body>
+</html>
